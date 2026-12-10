@@ -57,4 +57,4 @@ python3.13 -m venv .venv
 
 For a short walkthrough, use `--profile pilot --output reproduced-pilot.json`. The pilot exercises the simulator, training, and oracle reconciliation on separate seeds with a smaller interaction budget. A second full CPU run reproduced the calibration, training histories, and all **1,536 evaluation episodes** exactly apart from timing. Every evaluated policy finished at 8 kWh and matched or exceeded the oracle cost.
 
-The simulator, experiment, and analysis were developed and run with Codex. Background on the motivating problem is available in the [NREL System Advisor Model dispatch guide](https://sam.nrel.gov/images/web_page_files/sam-help-2024-12-12.pdf#page=311). The learned policies implement [Double DQN](https://arxiv.org/abs/1509.06461).
+Background on the motivating problem is available in the [NREL System Advisor Model dispatch guide](https://sam.nrel.gov/images/web_page_files/sam-help-2024-12-12.pdf#page=311). The learned policies implement [Double DQN](https://arxiv.org/abs/1509.06461).

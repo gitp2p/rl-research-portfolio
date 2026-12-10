@@ -53,4 +53,4 @@ python3.13 -m venv .venv
 
 Use `--profile pilot --output reproduced-pilot.json` for a shorter exercise with separate seeds. A second full run reproduced every learned-policy evaluation and training-history entry exactly on the reference environment. Duration is recorded separately.
 
-The implementations are in [environment.py](environment.py), [experiment.py](experiment.py), and [report.py](report.py). The project was developed and run with Codex. Background: [OR-Gym and operations research benchmarks](https://arxiv.org/abs/2008.06319) and [Proximal Policy Optimization](https://arxiv.org/abs/1707.06347).
+The implementations are in [environment.py](environment.py), [experiment.py](experiment.py), and [report.py](report.py). Background: [OR-Gym and operations research benchmarks](https://arxiv.org/abs/2008.06319) and [Proximal Policy Optimization](https://arxiv.org/abs/1707.06347).

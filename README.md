@@ -26,4 +26,4 @@ Six reinforcement learning studies covering operations decisions, deep policy op
 
 Read each study for its run commands, seed allocation, per-run results, and limitations. The paired intervals describe variation across training seeds for the evaluation suites used in each study. Each experiment documents its own metric and budget.
 
-The FrozenLake study builds on the existing FrozenLake lab. The other studies were developed and run with Codex for this portfolio. The recorded runs used a local CPU on Apple silicon.
+The FrozenLake study builds on the existing FrozenLake lab.

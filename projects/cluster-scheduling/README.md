@@ -68,4 +68,4 @@ For a short walkthrough, use `--profile pilot --output reproduced-pilot.json`. T
 | [experiment.py](experiment.py) | Preset protocols, paired training, and CPU worker orchestration |
 | [evaluation.py](evaluation.py) and [report.py](report.py) | Frozen evaluation, paired bootstrap, and plots |
 
-The study was developed and run with Codex. It uses generated workloads and does not contain employer traces or production data. Algorithm references: [Conservative Q-Learning](https://arxiv.org/abs/2006.04779) and [Deep Reinforcement Learning with Double Q-learning](https://arxiv.org/abs/1509.06461).
+The study uses generated workloads and does not contain employer traces or production data. Algorithm references: [Conservative Q-Learning](https://arxiv.org/abs/2006.04779) and [Deep Reinforcement Learning with Double Q-learning](https://arxiv.org/abs/1509.06461).
