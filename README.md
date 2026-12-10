@@ -1,12 +1,16 @@
 # Reinforcement Learning Research Portfolio
 
-Four reinforcement learning studies covering offline-to-online learning, deep policy optimization, tabular control, and automatic curriculum design. Each study includes training code, recorded results, and instructions to reproduce them on a CPU.
+Six reinforcement learning studies covering operations decisions, deep policy optimization, tabular control, and automatic curriculum design. Each study includes training code, recorded results, and instructions to reproduce them on a CPU.
 
-## Featured study
+## Operations case studies
 
-[Offline-to-online RL for cluster scheduling](projects/cluster-scheduling/) pairs a multi-resource job simulator with **32,768 logged decisions**, six PyTorch training strategies, and four scripted controls. It measures on-time job completion under held-out burst and resource shifts. CQL improved on offline Double DQN, while online adaptation regressed and the priority/deadline heuristic led overall.
+| Study | Decision and constraints | Evidence |
+| --- | --- | --- |
+| [Cluster job scheduling](projects/cluster-scheduling/) | Place queued jobs across heterogeneous workers under CPU and memory limits, deadlines, and bursty arrivals. | **32,768 logged decisions** and six training strategies. CQL improved on offline Double DQN, while online adaptation regressed and the priority/deadline heuristic led overall. |
+| [Multi-location inventory replenishment](projects/inventory-replenishment/) | Replenish four stores under variable supplier capacity, delivery lead times, and a network fill-rate target. | Service-targeted PPO raised average fill from **88.76% to 92.04%** versus cost-only PPO. Volume-weighted fill was **91.86%**, and the lead-aware reorder rule had the lowest cost. |
+| [Battery dispatch under demand charges](projects/battery-dispatch/) | Charge and discharge a site battery under capacity, power, and terminal state-of-charge constraints. | Calibrated peak shaving saved **6.79%** versus idle, and the exact cost bound showed **10.53%** potential savings. Neither Double DQN policy beat idle on average. |
 
-## Experiments
+## RL methods and benchmarks
 
 | Study | Experimental design | Main finding |
 | --- | --- | --- |
@@ -18,4 +22,4 @@ Four reinforcement learning studies covering offline-to-online learning, deep po
 
 Read each study for its run commands, seed allocation, per-run results, and limitations. The paired intervals describe variation across training seeds for the evaluation suites used in each study. Each experiment documents its own metric and budget.
 
-The FrozenLake study builds on the existing FrozenLake lab. The cluster scheduling, PPO, and curriculum studies were developed and run with Codex for this portfolio. The recorded runs used a local CPU on Apple silicon.
+The FrozenLake study builds on the existing FrozenLake lab. The other studies were developed and run with Codex for this portfolio. The recorded runs used a local CPU on Apple silicon.

@@ -1,0 +1,749 @@
+{
+  "evaluation_regimes": [
+    "nominal",
+    "peak_shift",
+    "solar_shift",
+    "tariff_shift"
+  ],
+  "training_seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66
+  ],
+  "evaluation_seeds": [
+    83000,
+    83001,
+    83002,
+    83003,
+    83004,
+    83005,
+    83006,
+    83007,
+    83008,
+    83009,
+    83010,
+    83011,
+    83012,
+    83013,
+    83014,
+    83015,
+    83016,
+    83017,
+    83018,
+    83019,
+    83020,
+    83021,
+    83022,
+    83023
+  ],
+  "means": {
+    "idle": {
+      "by_regime": {
+        "nominal": {
+          "total_cost": 116.8604166666667,
+          "energy_cost": 78.47708333333334,
+          "demand_cost": 38.383333333333326,
+          "wear_cost": 0.0,
+          "peak": 13.708333333333334,
+          "cycles": 0.0,
+          "savings_vs_idle_percent": 0.0,
+          "cost_above_oracle": 11.743953703703701,
+          "p95_episode_cost": 126.7
+        },
+        "peak_shift": {
+          "total_cost": 133.80208333333334,
+          "energy_cost": 86.55208333333333,
+          "demand_cost": 47.25,
+          "wear_cost": 0.0,
+          "peak": 16.875,
+          "cycles": 0.0,
+          "savings_vs_idle_percent": 0.0,
+          "cost_above_oracle": 11.595212962962949,
+          "p95_episode_cost": 147.4055
+        },
+        "solar_shift": {
+          "total_cost": 105.2666666666667,
+          "energy_cost": 70.50000000000001,
+          "demand_cost": 34.76666666666666,
+          "wear_cost": 0.0,
+          "peak": 12.416666666666666,
+          "cycles": 0.0,
+          "savings_vs_idle_percent": 0.0,
+          "cost_above_oracle": 10.438111111111118,
+          "p95_episode_cost": 119.344
+        },
+        "tariff_shift": {
+          "total_cost": 146.93854166666665,
+          "energy_cost": 78.39687500000001,
+          "demand_cost": 68.54166666666667,
+          "wear_cost": 0.0,
+          "peak": 13.708333333333334,
+          "cycles": 0.0,
+          "savings_vs_idle_percent": 0.0,
+          "cost_above_oracle": 19.160041666666665,
+          "p95_episode_cost": 164.75475
+        }
+      },
+      "overall": {
+        "total_cost": 125.71692708333326,
+        "energy_cost": 78.4815104166667,
+        "demand_cost": 47.23541666666667,
+        "wear_cost": 0.0,
+        "peak": 14.177083333333334,
+        "cycles": 0.0,
+        "savings_vs_idle_percent": 0.0,
+        "cost_above_oracle": 13.234329861111108,
+        "p95_episode_cost": 151.11375
+      },
+      "shifted_only": {
+        "total_cost": 128.66909722222215,
+        "energy_cost": 78.48298611111113,
+        "demand_cost": 50.1861111111111,
+        "wear_cost": 0.0,
+        "peak": 14.333333333333334,
+        "cycles": 0.0,
+        "savings_vs_idle_percent": 0.0,
+        "cost_above_oracle": 13.731121913580246,
+        "p95_episode_cost": 152.78925000000004
+      }
+    },
+    "arbitrage": {
+      "by_regime": {
+        "nominal": {
+          "total_cost": 112.39241666666668,
+          "energy_cost": 72.95175000000002,
+          "demand_cost": 37.77666666666666,
+          "wear_cost": 1.6640000000000013,
+          "peak": 13.491666666666669,
+          "cycles": 2.0,
+          "savings_vs_idle_percent": 3.823364769222548,
+          "cost_above_oracle": 7.275953703703718,
+          "p95_episode_cost": 120.29116666666665
+        },
+        "peak_shift": {
+          "total_cost": 129.94075,
+          "energy_cost": 81.02675,
+          "demand_cost": 47.25,
+          "wear_cost": 1.6640000000000013,
+          "peak": 16.875,
+          "cycles": 2.0,
+          "savings_vs_idle_percent": 2.8858544180615064,
+          "cost_above_oracle": 7.733879629629634,
+          "p95_episode_cost": 143.54416666666668
+        },
+        "solar_shift": {
+          "total_cost": 104.39800000000002,
+          "energy_cost": 65.16733333333333,
+          "demand_cost": 37.566666666666656,
+          "wear_cost": 1.6640000000000013,
+          "peak": 13.416666666666671,
+          "cycles": 2.0,
+          "savings_vs_idle_percent": 0.8252058264724527,
+          "cost_above_oracle": 9.569444444444464,
+          "p95_episode_cost": 113.9510111111111
+        },
+        "tariff_shift": {
+          "total_cost": 141.51974537037037,
+          "energy_cost": 68.7214861111111,
+          "demand_cost": 71.13425925925925,
+          "wear_cost": 1.6640000000000013,
+          "peak": 14.226851851851853,
+          "cycles": 2.0,
+          "savings_vs_idle_percent": 3.6877977927595063,
+          "cost_above_oracle": 13.741245370370342,
+          "p95_episode_cost": 156.84251111111107
+        }
+      },
+      "overall": {
+        "total_cost": 122.06272800925926,
+        "energy_cost": 71.96682986111112,
+        "demand_cost": 48.43189814814815,
+        "wear_cost": 1.6639999999999986,
+        "peak": 14.502546296296288,
+        "cycles": 2.0,
+        "savings_vs_idle_percent": 2.906688191361728,
+        "cost_above_oracle": 9.58013078703704,
+        "p95_episode_cost": 147.39894444444442
+      },
+      "shifted_only": {
+        "total_cost": 125.28616512345681,
+        "energy_cost": 71.63852314814817,
+        "demand_cost": 51.98364197530864,
+        "wear_cost": 1.6640000000000013,
+        "peak": 14.839506172839512,
+        "cycles": 2.0,
+        "savings_vs_idle_percent": 2.629172172493599,
+        "cost_above_oracle": 10.348189814814813,
+        "p95_episode_cost": 149.57652777777776
+      }
+    },
+    "peak_shaving": {
+      "by_regime": {
+        "nominal": {
+          "total_cost": 108.4076851851852,
+          "energy_cost": 75.73724074074076,
+          "demand_cost": 31.64777777777778,
+          "wear_cost": 1.0226666666666666,
+          "peak": 11.302777777777782,
+          "cycles": 1.2291666666666667,
+          "savings_vs_idle_percent": 7.233186157116068,
+          "cost_above_oracle": 3.29122222222223,
+          "p95_episode_cost": 119.34257777777779
+        },
+        "peak_shift": {
+          "total_cost": 125.67055555555557,
+          "energy_cost": 86.04651851851851,
+          "demand_cost": 38.20703703703703,
+          "wear_cost": 1.4170000000000005,
+          "peak": 13.64537037037037,
+          "cycles": 1.703125,
+          "savings_vs_idle_percent": 6.077280394446616,
+          "cost_above_oracle": 3.4636851851851813,
+          "p95_episode_cost": 138.93309999999994
+        },
+        "solar_shift": {
+          "total_cost": 99.95210185185185,
+          "energy_cost": 69.59691666666667,
+          "demand_cost": 29.661851851851853,
+          "wear_cost": 0.6933333333333334,
+          "peak": 10.593518518518524,
+          "cycles": 0.8333333333333334,
+          "savings_vs_idle_percent": 5.048668285131253,
+          "cost_above_oracle": 5.123546296296295,
+          "p95_episode_cost": 108.83785555555555
+        },
+        "tariff_shift": {
+          "total_cost": 134.69175925925924,
+          "energy_cost": 77.12053703703707,
+          "demand_cost": 56.513888888888864,
+          "wear_cost": 1.0573333333333335,
+          "peak": 11.302777777777782,
+          "cycles": 1.2708333333333333,
+          "savings_vs_idle_percent": 8.334629069063105,
+          "cost_above_oracle": 6.913259259259263,
+          "p95_episode_cost": 149.75668333333334
+        }
+      },
+      "overall": {
+        "total_cost": 117.18052546296303,
+        "energy_cost": 77.12530324074073,
+        "demand_cost": 39.0076388888889,
+        "wear_cost": 1.0475833333333342,
+        "peak": 11.711111111111103,
+        "cycles": 1.2591145833333333,
+        "savings_vs_idle_percent": 6.790176803090242,
+        "cost_above_oracle": 4.697928240740743,
+        "p95_episode_cost": 139.7464444444444
+      },
+      "shifted_only": {
+        "total_cost": 120.10480555555559,
+        "energy_cost": 77.58799074074074,
+        "demand_cost": 41.460925925925935,
+        "wear_cost": 1.0558888888888902,
+        "peak": 11.847222222222225,
+        "cycles": 1.2690972222222223,
+        "savings_vs_idle_percent": 6.65605949801249,
+        "cost_above_oracle": 5.16683024691358,
+        "p95_episode_cost": 144.0045277777778
+      }
+    },
+    "oracle": {
+      "by_regime": {
+        "nominal": {
+          "total_cost": 105.11646296296296,
+          "energy_cost": 73.73590740740741,
+          "demand_cost": 29.928888888888892,
+          "wear_cost": 1.4516666666666669,
+          "peak": 10.688888888888892,
+          "cycles": 1.7447916666666667,
+          "savings_vs_idle_percent": 10.049556589552699,
+          "cost_above_oracle": 0.0,
+          "p95_episode_cost": 112.77153333333334
+        },
+        "peak_shift": {
+          "total_cost": 122.20687037037037,
+          "energy_cost": 82.90664814814816,
+          "demand_cost": 37.48888888888889,
+          "wear_cost": 1.8113333333333344,
+          "peak": 13.388888888888888,
+          "cycles": 2.1770833333333335,
+          "savings_vs_idle_percent": 8.665943514553865,
+          "cost_above_oracle": 0.0,
+          "p95_episode_cost": 133.85834444444444
+        },
+        "solar_shift": {
+          "total_cost": 94.82855555555552,
+          "energy_cost": 66.61762962962963,
+          "demand_cost": 26.67259259259259,
+          "wear_cost": 1.5383333333333342,
+          "peak": 9.52592592592593,
+          "cycles": 1.8489583333333333,
+          "savings_vs_idle_percent": 9.915875026388022,
+          "cost_above_oracle": 0.0,
+          "p95_episode_cost": 105.74231111111112
+        },
+        "tariff_shift": {
+          "total_cost": 127.77850000000001,
+          "energy_cost": 72.59546296296298,
+          "demand_cost": 53.66203703703703,
+          "wear_cost": 1.5210000000000008,
+          "peak": 10.732407407407413,
+          "cycles": 1.828125,
+          "savings_vs_idle_percent": 13.039493552434767,
+          "cost_above_oracle": 0.0,
+          "p95_episode_cost": 140.63671111111108
+        }
+      },
+      "overall": {
+        "total_cost": 112.48259722222225,
+        "energy_cost": 73.96391203703702,
+        "demand_cost": 36.93810185185187,
+        "wear_cost": 1.5805833333333335,
+        "peak": 11.084027777777763,
+        "cycles": 1.8997395833333333,
+        "savings_vs_idle_percent": 10.527086660604223,
+        "cost_above_oracle": 0.0,
+        "p95_episode_cost": 132.4786111111111
+      },
+      "shifted_only": {
+        "total_cost": 114.93797530864198,
+        "energy_cost": 74.03991358024689,
+        "demand_cost": 39.27450617283952,
+        "wear_cost": 1.6235555555555574,
+        "peak": 11.215740740740731,
+        "cycles": 1.9513888888888888,
+        "savings_vs_idle_percent": 10.671654818456865,
+        "cost_above_oracle": 0.0,
+        "p95_episode_cost": 134.64796111111113
+      }
+    },
+    "nominal": {
+      "by_regime": {
+        "nominal": {
+          "total_cost": 115.70507716049389,
+          "energy_cost": 77.25419444444447,
+          "demand_cost": 37.13716049382717,
+          "wear_cost": 1.3137222222222225,
+          "peak": 13.26327160493826,
+          "cycles": 1.5789930555555556,
+          "savings_vs_idle_percent": 0.9886491415381116,
+          "cost_above_oracle": 10.58861419753087,
+          "p95_episode_cost": 123.87824444444442
+        },
+        "peak_shift": {
+          "total_cost": 134.54309722222223,
+          "energy_cost": 87.22915277777774,
+          "demand_cost": 46.05222222222225,
+          "wear_cost": 1.261722222222223,
+          "peak": 16.447222222222226,
+          "cycles": 1.5164930555555556,
+          "savings_vs_idle_percent": -0.5538134163747044,
+          "cost_above_oracle": 12.336226851851853,
+          "p95_episode_cost": 148.29191111111112
+        },
+        "solar_shift": {
+          "total_cost": 106.29505092592599,
+          "energy_cost": 69.31813734567905,
+          "demand_cost": 35.64080246913582,
+          "wear_cost": 1.3361111111111115,
+          "peak": 12.728858024691336,
+          "cycles": 1.6059027777777777,
+          "savings_vs_idle_percent": -0.9769324818802216,
+          "cost_above_oracle": 11.466495370370385,
+          "p95_episode_cost": 116.91846666666666
+        },
+        "tariff_shift": {
+          "total_cost": 148.4149861111111,
+          "energy_cost": 79.7644614197531,
+          "demand_cost": 67.72608024691363,
+          "wear_cost": 0.9244444444444446,
+          "peak": 13.54521604938271,
+          "cycles": 1.1111111111111112,
+          "savings_vs_idle_percent": -1.0048040682163473,
+          "cost_above_oracle": 20.636486111111115,
+          "p95_episode_cost": 161.65760555555556
+        }
+      },
+      "overall": {
+        "total_cost": 126.23955285493821,
+        "energy_cost": 78.39148649691363,
+        "demand_cost": 46.63906635802468,
+        "wear_cost": 1.2090000000000003,
+        "peak": 13.996141975308616,
+        "cycles": 1.453125,
+        "savings_vs_idle_percent": -0.4157163110250828,
+        "cost_above_oracle": 13.756955632716055,
+        "p95_episode_cost": 154.0463611111111
+      },
+      "shifted_only": {
+        "total_cost": 129.75104475308657,
+        "energy_cost": 78.77058384773666,
+        "demand_cost": 49.8063683127572,
+        "wear_cost": 1.1740925925925927,
+        "peak": 14.240432098765408,
+        "cycles": 1.4111689814814814,
+        "savings_vs_idle_percent": -0.8408759789428011,
+        "cost_above_oracle": 14.81306944444445,
+        "p95_episode_cost": 156.0522666666667
+      }
+    },
+    "randomized": {
+      "by_regime": {
+        "nominal": {
+          "total_cost": 116.46508487654316,
+          "energy_cost": 77.49418364197528,
+          "demand_cost": 37.83845679012342,
+          "wear_cost": 1.132444444444446,
+          "peak": 13.51373456790122,
+          "cycles": 1.3611111111111112,
+          "savings_vs_idle_percent": 0.33829401040997853,
+          "cost_above_oracle": 11.348621913580255,
+          "p95_episode_cost": 126.19815555555556
+        },
+        "peak_shift": {
+          "total_cost": 134.5743441358025,
+          "energy_cost": 87.15628858024694,
+          "demand_cost": 46.367222222222246,
+          "wear_cost": 1.0508333333333342,
+          "peak": 16.559722222222224,
+          "cycles": 1.2630208333333333,
+          "savings_vs_idle_percent": -0.5771665008722282,
+          "cost_above_oracle": 12.367473765432102,
+          "p95_episode_cost": 150.99235555555558
+        },
+        "solar_shift": {
+          "total_cost": 106.81000154320988,
+          "energy_cost": 69.46048302469133,
+          "demand_cost": 36.167962962962974,
+          "wear_cost": 1.181555555555556,
+          "peak": 12.917129629629606,
+          "cycles": 1.4201388888888888,
+          "savings_vs_idle_percent": -1.4661192620739616,
+          "cost_above_oracle": 11.981445987654332,
+          "p95_episode_cost": 117.89103333333334
+        },
+        "tariff_shift": {
+          "total_cost": 149.0488325617285,
+          "energy_cost": 79.24719675925927,
+          "demand_cost": 69.10108024691364,
+          "wear_cost": 0.7005555555555547,
+          "peak": 13.820216049382703,
+          "cycles": 0.8420138888888888,
+          "savings_vs_idle_percent": -1.43617247804797,
+          "cost_above_oracle": 21.270332561728395,
+          "p95_episode_cost": 163.19415000000004
+        }
+      },
+      "overall": {
+        "total_cost": 126.72456577932114,
+        "energy_cost": 78.33953800154326,
+        "demand_cost": 47.368680555555585,
+        "wear_cost": 1.0163472222222252,
+        "peak": 14.202700617283915,
+        "cycles": 1.2215711805555556,
+        "savings_vs_idle_percent": -0.801513940377907,
+        "cost_above_oracle": 14.241968557098769,
+        "p95_episode_cost": 156.54219444444448
+      },
+      "shifted_only": {
+        "total_cost": 130.14439274691364,
+        "energy_cost": 78.62132278806578,
+        "demand_cost": 50.5454218106996,
+        "wear_cost": 0.9776481481481476,
+        "peak": 14.43235596707816,
+        "cycles": 1.1750578703703705,
+        "savings_vs_idle_percent": -1.1465810801045917,
+        "cost_above_oracle": 15.206417438271611,
+        "p95_episode_cost": 158.38377777777782
+      }
+    }
+  },
+  "paired_cost_differences": {
+    "randomized_minus_nominal": {
+      "overall": {
+        "mean_cost_change": 0.48501292438271554,
+        "paired_seed_bootstrap_95": [
+          -0.5232714120370408,
+          1.226708333333334
+        ],
+        "difference_by_training_seed": {
+          "11": 1.4943009259259297,
+          "22": -1.6624097222222274,
+          "33": 0.12114814814814989,
+          "44": 1.4086192129629653,
+          "55": 1.3289282407407397,
+          "66": 0.2194907407407361
+        }
+      },
+      "shifted_only": {
+        "mean_cost_change": 0.3933479938271594,
+        "paired_seed_bootstrap_95": [
+          -0.5686516846707862,
+          1.205395061728397
+        ],
+        "difference_by_training_seed": {
+          "11": 1.4930462962962971,
+          "22": -1.8534012345679074,
+          "33": 0.5227839506172853,
+          "44": 1.4516373456790166,
+          "55": 0.820219135802469,
+          "66": -0.07419753086420382
+        }
+      },
+      "by_regime": {
+        "nominal": {
+          "mean_cost_change": 0.7600077160493838,
+          "paired_seed_bootstrap_95": [
+            -0.3286574074074086,
+            1.8477268518518544
+          ],
+          "difference_by_training_seed": {
+            "11": 1.4980648148148277,
+            "22": -1.0894351851851873,
+            "33": -1.0837592592592564,
+            "44": 1.2795648148148107,
+            "55": 2.855055555555552,
+            "66": 1.100555555555556
+          }
+        },
+        "peak_shift": {
+          "mean_cost_change": 0.03124691358024881,
+          "paired_seed_bootstrap_95": [
+            -0.6816466049382713,
+            0.7205756172839558
+          ],
+          "difference_by_training_seed": {
+            "11": 0.8659259259259263,
+            "22": -1.4457500000000063,
+            "33": 0.34295370370370887,
+            "44": 1.2143333333333413,
+            "55": -0.43853703703702784,
+            "66": -0.3514444444444494
+          }
+        },
+        "solar_shift": {
+          "mean_cost_change": 0.5149506172839479,
+          "paired_seed_bootstrap_95": [
+            -0.2548719135802533,
+            1.2766033950617273
+          ],
+          "difference_by_training_seed": {
+            "11": 1.9607314814814873,
+            "22": -1.0304444444444545,
+            "33": -0.21592592592592652,
+            "44": 0.46295370370370037,
+            "55": 1.3628148148148085,
+            "66": 0.5495740740740717
+          }
+        },
+        "tariff_shift": {
+          "mean_cost_change": 0.633846450617282,
+          "paired_seed_bootstrap_95": [
+            -0.9823009259259331,
+            1.9361450617283955
+          ],
+          "difference_by_training_seed": {
+            "11": 1.6524814814814779,
+            "22": -3.084009259259261,
+            "33": 1.4413240740740736,
+            "44": 2.6776250000000084,
+            "55": 1.5363796296296262,
+            "66": -0.4207222222222337
+          }
+        }
+      }
+    },
+    "randomized_minus_peak_shaving": {
+      "overall": {
+        "mean_cost_change": 9.544040316358029,
+        "paired_seed_bootstrap_95": [
+          8.717749421296299,
+          10.264919945987659
+        ],
+        "difference_by_training_seed": {
+          "11": 9.39192592592593,
+          "22": 7.825924768518519,
+          "33": 8.877776620370373,
+          "44": 10.559019675925933,
+          "55": 10.514489583333336,
+          "66": 10.095105324074078
+        }
+      },
+      "shifted_only": {
+        "mean_cost_change": 10.039587191358029,
+        "paired_seed_bootstrap_95": [
+          9.23481738683128,
+          10.654722653034968
+        ],
+        "difference_by_training_seed": {
+          "11": 9.826154320987657,
+          "22": 8.217695987654322,
+          "33": 10.063658950617286,
+          "44": 10.985452160493837,
+          "55": 10.798483024691363,
+          "66": 10.346078703703709
+        }
+      },
+      "by_regime": {
+        "nominal": {
+          "mean_cost_change": 8.057399691358025,
+          "paired_seed_bootstrap_95": [
+            6.7037916666666675,
+            9.229725308641976
+          ],
+          "difference_by_training_seed": {
+            "11": 8.089240740740747,
+            "22": 6.650611111111108,
+            "33": 5.32012962962963,
+            "44": 9.279722222222217,
+            "55": 9.662509259259258,
+            "66": 9.342185185185187
+          }
+        },
+        "peak_shift": {
+          "mean_cost_change": 8.90378858024692,
+          "paired_seed_bootstrap_95": [
+            8.156226851851853,
+            9.624782407407416
+          ],
+          "difference_by_training_seed": {
+            "11": 8.937101851851851,
+            "22": 7.407990740740743,
+            "33": 8.839185185185189,
+            "44": 9.553787037037052,
+            "55": 10.37537962962964,
+            "66": 8.30928703703704
+          }
+        },
+        "solar_shift": {
+          "mean_cost_change": 6.857899691358036,
+          "paired_seed_bootstrap_95": [
+            6.273808641975321,
+            7.426756172839521
+          ],
+          "difference_by_training_seed": {
+            "11": 6.931592592592609,
+            "22": 5.737546296296304,
+            "33": 6.1522870370370475,
+            "44": 7.735370370370383,
+            "55": 6.977296296296305,
+            "66": 7.61330555555557
+          }
+        },
+        "tariff_shift": {
+          "mean_cost_change": 14.357073302469132,
+          "paired_seed_bootstrap_95": [
+            13.088571759259251,
+            15.303158950617282
+          ],
+          "difference_by_training_seed": {
+            "11": 13.609768518518512,
+            "22": 11.507550925925917,
+            "33": 15.199504629629624,
+            "44": 15.667199074074079,
+            "55": 15.042773148148143,
+            "66": 15.115643518518516
+          }
+        }
+      }
+    },
+    "nominal_minus_peak_shaving": {
+      "overall": {
+        "mean_cost_change": 9.059027391975313,
+        "paired_seed_bootstrap_95": [
+          8.520566550925928,
+          9.51064332561729
+        ],
+        "difference_by_training_seed": {
+          "11": 7.897625000000001,
+          "22": 9.488334490740746,
+          "33": 8.756628472222223,
+          "44": 9.150400462962967,
+          "55": 9.185561342592598,
+          "66": 9.875614583333341
+        }
+      },
+      "shifted_only": {
+        "mean_cost_change": 9.64623919753087,
+        "paired_seed_bootstrap_95": [
+          9.08120498971194,
+          10.099119855967086
+        ],
+        "difference_by_training_seed": {
+          "11": 8.333108024691361,
+          "22": 10.071097222222228,
+          "33": 9.540875000000002,
+          "44": 9.533814814814821,
+          "55": 9.978263888888895,
+          "66": 10.420276234567913
+        }
+      },
+      "by_regime": {
+        "nominal": {
+          "mean_cost_change": 7.297391975308641,
+          "paired_seed_bootstrap_95": [
+            6.75143981481481,
+            7.854848765432098
+          ],
+          "difference_by_training_seed": {
+            "11": 6.59117592592592,
+            "22": 7.740046296296296,
+            "33": 6.403888888888886,
+            "44": 8.000157407407407,
+            "55": 6.807453703703705,
+            "66": 8.24162962962963
+          }
+        },
+        "peak_shift": {
+          "mean_cost_change": 8.872541666666672,
+          "paired_seed_bootstrap_95": [
+            8.328416666666667,
+            9.688529320987659
+          ],
+          "difference_by_training_seed": {
+            "11": 8.071175925925926,
+            "22": 8.853740740740749,
+            "33": 8.49623148148148,
+            "44": 8.339453703703711,
+            "55": 10.81391666666667,
+            "66": 8.66073148148149
+          }
+        },
+        "solar_shift": {
+          "mean_cost_change": 6.342949074074089,
+          "paired_seed_bootstrap_95": [
+            5.659834876543222,
+            6.95357407407409
+          ],
+          "difference_by_training_seed": {
+            "11": 4.970861111111122,
+            "22": 6.76799074074076,
+            "33": 6.368212962962974,
+            "44": 7.272416666666682,
+            "55": 5.614481481481497,
+            "66": 7.063731481481497
+          }
+        },
+        "tariff_shift": {
+          "mean_cost_change": 13.72322685185185,
+          "paired_seed_bootstrap_95": [
+            12.817751543209873,
+            14.628702160493825
+          ],
+          "difference_by_training_seed": {
+            "11": 11.957287037037034,
+            "22": 14.591560185185179,
+            "33": 13.758180555555553,
+            "44": 12.98957407407407,
+            "55": 13.506393518518516,
+            "66": 15.536365740740749
+          }
+        }
+      }
+    }
+  },
+  "interval_method": "Percentile bootstrap over training seeds, conditional on frozen traces"
+}

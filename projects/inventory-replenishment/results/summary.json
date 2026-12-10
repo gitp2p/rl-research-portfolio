@@ -1,0 +1,770 @@
+{
+  "target_fill_rate": 0.92,
+  "training_seeds": [
+    31,
+    37,
+    41,
+    43,
+    47
+  ],
+  "identical_lead_aware_controls": true,
+  "evaluation_episodes": 3584,
+  "means": {
+    "base_stock_cost": {
+      "per_regime": {
+        "nominal": {
+          "cost_per_day": 34.819665178571434,
+          "fill_rate": 0.9170361968376269,
+          "worst_store_fill": 0.7982222229714915,
+          "stockout_store_days": 35.859375,
+          "lost_units": 183.6875,
+          "mean_network_stock": 45.338169642857146,
+          "ending_inventory_units": 24.953125,
+          "supplier_rationing_days": 8.453125,
+          "volume_weighted_fill_rate": 0.9167528218782308,
+          "cost_components_per_day": {
+            "holding": 10.881160714285715,
+            "lost_sales": 8.528348214285716,
+            "purchase": 12.373730468749999,
+            "order": 3.0364257812500024
+          }
+        },
+        "promotion": {
+          "cost_per_day": 41.900541294642856,
+          "fill_rate": 0.880920868894416,
+          "worst_store_fill": 0.7538595507588879,
+          "stockout_store_days": 42.5625,
+          "lost_units": 295.703125,
+          "mean_network_stock": 49.453404017857146,
+          "ending_inventory_units": 34.234375,
+          "supplier_rationing_days": 17.25,
+          "volume_weighted_fill_rate": 0.880369164638579,
+          "cost_components_per_day": {
+            "holding": 11.868816964285713,
+            "lost_sales": 13.729073660714286,
+            "purchase": 13.38955078125,
+            "order": 2.913099888392859
+          }
+        },
+        "delay": {
+          "cost_per_day": 38.59686383928572,
+          "fill_rate": 0.8491614976978464,
+          "worst_store_fill": 0.726100830698806,
+          "stockout_store_days": 57.8125,
+          "lost_units": 333.875,
+          "mean_network_stock": 35.57728794642857,
+          "ending_inventory_units": 32.75,
+          "supplier_rationing_days": 20.65625,
+          "volume_weighted_fill_rate": 0.8486878443257941,
+          "cost_components_per_day": {
+            "holding": 8.538549107142856,
+            "lost_sales": 15.501339285714286,
+            "purchase": 11.4837890625,
+            "order": 3.0731863839285736
+          }
+        },
+        "combined": {
+          "cost_per_day": 47.527232142857144,
+          "fill_rate": 0.8015842838638809,
+          "worst_store_fill": 0.6803542107112535,
+          "stockout_store_days": 65.078125,
+          "lost_units": 493.53125,
+          "mean_network_stock": 39.380580357142854,
+          "ending_inventory_units": 39.0,
+          "supplier_rationing_days": 27.03125,
+          "volume_weighted_fill_rate": 0.800335029552135,
+          "cost_components_per_day": {
+            "holding": 9.451339285714285,
+            "lost_sales": 22.913950892857144,
+            "purchase": 12.18291015625,
+            "order": 2.9790318080357165
+          }
+        }
+      },
+      "all_regimes": {
+        "cost_per_day": 40.711075613839284,
+        "fill_rate": 0.8621757118234425,
+        "worst_store_fill": 0.7396342037851098,
+        "stockout_store_days": 50.328125,
+        "lost_units": 326.69921875,
+        "mean_network_stock": 42.43736049107143,
+        "ending_inventory_units": 32.734375,
+        "supplier_rationing_days": 18.34765625,
+        "volume_weighted_fill_rate": 0.8603350555921085,
+        "cost_components_per_day": {
+          "holding": 10.184966517857143,
+          "lost_sales": 15.168178013392858,
+          "purchase": 12.357495117187499,
+          "order": 3.000435965401788
+        }
+      }
+    },
+    "base_stock_service": {
+      "per_regime": {
+        "nominal": {
+          "cost_per_day": 35.020164620535716,
+          "fill_rate": 0.9321609908973014,
+          "worst_store_fill": 0.8270118857647197,
+          "stockout_store_days": 29.46875,
+          "lost_units": 150.265625,
+          "mean_network_stock": 51.81166294642857,
+          "ending_inventory_units": 24.140625,
+          "supplier_rationing_days": 9.75,
+          "volume_weighted_fill_rate": 0.9318996161962356,
+          "cost_components_per_day": {
+            "holding": 12.434799107142858,
+            "lost_sales": 6.976618303571429,
+            "purchase": 12.5775390625,
+            "order": 3.031208147321431
+          }
+        },
+        "promotion": {
+          "cost_per_day": 41.75737444196429,
+          "fill_rate": 0.896985731815651,
+          "worst_store_fill": 0.7793522459099043,
+          "stockout_store_days": 36.984375,
+          "lost_units": 255.953125,
+          "mean_network_stock": 55.513950892857146,
+          "ending_inventory_units": 34.59375,
+          "supplier_rationing_days": 18.875,
+          "volume_weighted_fill_rate": 0.8964505831410601,
+          "cost_components_per_day": {
+            "holding": 13.323348214285714,
+            "lost_sales": 11.883537946428572,
+            "purchase": 13.640234374999999,
+            "order": 2.910253906250002
+          }
+        },
+        "delay": {
+          "cost_per_day": 38.11734654017857,
+          "fill_rate": 0.8680040466242851,
+          "worst_store_fill": 0.7536483228625651,
+          "stockout_store_days": 50.84375,
+          "lost_units": 292.25,
+          "mean_network_stock": 40.550502232142854,
+          "ending_inventory_units": 31.734375,
+          "supplier_rationing_days": 22.046875,
+          "volume_weighted_fill_rate": 0.8675522950332111,
+          "cost_components_per_day": {
+            "holding": 9.732120535714285,
+            "lost_sales": 13.568750000000001,
+            "purchase": 11.737597656250001,
+            "order": 3.078878348214288
+          }
+        },
+        "combined": {
+          "cost_per_day": 46.91139229910715,
+          "fill_rate": 0.8188196130830913,
+          "worst_store_fill": 0.7038525390794861,
+          "stockout_store_days": 59.03125,
+          "lost_units": 450.90625,
+          "mean_network_stock": 43.94447544642857,
+          "ending_inventory_units": 38.8125,
+          "supplier_rationing_days": 28.40625,
+          "volume_weighted_fill_rate": 0.8175795695186321,
+          "cost_components_per_day": {
+            "holding": 10.546674107142858,
+            "lost_sales": 20.934933035714288,
+            "purchase": 12.44814453125,
+            "order": 2.981640625000002
+          }
+        }
+      },
+      "all_regimes": {
+        "cost_per_day": 40.45156947544643,
+        "fill_rate": 0.8789925956050822,
+        "worst_store_fill": 0.7659662484041688,
+        "stockout_store_days": 44.08203125,
+        "lost_units": 287.34375,
+        "mean_network_stock": 47.955147879464285,
+        "ending_inventory_units": 32.3203125,
+        "supplier_rationing_days": 19.76953125,
+        "volume_weighted_fill_rate": 0.8771596423668979,
+        "cost_components_per_day": {
+          "holding": 11.50923549107143,
+          "lost_sales": 13.340959821428571,
+          "purchase": 12.60087890625,
+          "order": 3.0004952566964307
+        }
+      }
+    },
+    "lead_time_cost": {
+      "per_regime": {
+        "nominal": {
+          "cost_per_day": 32.65747488839286,
+          "fill_rate": 0.9381598161051949,
+          "worst_store_fill": 0.906743797283348,
+          "stockout_store_days": 25.578125,
+          "lost_units": 137.078125,
+          "mean_network_stock": 44.1953125,
+          "ending_inventory_units": 21.875,
+          "supplier_rationing_days": 9.078125,
+          "volume_weighted_fill_rate": 0.9378761914203572,
+          "cost_components_per_day": {
+            "holding": 10.606874999999999,
+            "lost_sales": 6.364341517857143,
+            "purchase": 12.64580078125,
+            "order": 3.0404575892857166
+          }
+        },
+        "promotion": {
+          "cost_per_day": 40.21736049107143,
+          "fill_rate": 0.8958442254352758,
+          "worst_store_fill": 0.8548835809499002,
+          "stockout_store_days": 34.859375,
+          "lost_units": 259.109375,
+          "mean_network_stock": 48.65736607142857,
+          "ending_inventory_units": 31.15625,
+          "supplier_rationing_days": 18.15625,
+          "volume_weighted_fill_rate": 0.8951736780555644,
+          "cost_components_per_day": {
+            "holding": 11.677767857142856,
+            "lost_sales": 12.030078125000001,
+            "purchase": 13.5990234375,
+            "order": 2.910491071428573
+          }
+        },
+        "delay": {
+          "cost_per_day": 37.203323102678574,
+          "fill_rate": 0.8626167683938901,
+          "worst_store_fill": 0.8353655725182623,
+          "stockout_store_days": 49.6875,
+          "lost_units": 304.140625,
+          "mean_network_stock": 34.765345982142854,
+          "ending_inventory_units": 31.65625,
+          "supplier_rationing_days": 21.078125,
+          "volume_weighted_fill_rate": 0.8621634635811299,
+          "cost_components_per_day": {
+            "holding": 8.343683035714285,
+            "lost_sales": 14.120814732142858,
+            "purchase": 11.66279296875,
+            "order": 3.076032366071431
+          }
+        },
+        "combined": {
+          "cost_per_day": 46.34181361607143,
+          "fill_rate": 0.8121874059766728,
+          "worst_store_fill": 0.7767233024911226,
+          "stockout_store_days": 57.90625,
+          "lost_units": 467.5625,
+          "mean_network_stock": 38.8515625,
+          "ending_inventory_units": 37.765625,
+          "supplier_rationing_days": 27.421875,
+          "volume_weighted_fill_rate": 0.810841050602105,
+          "cost_components_per_day": {
+            "holding": 9.324375,
+            "lost_sales": 21.70825892857143,
+            "purchase": 12.3375,
+            "order": 2.971679687500002
+          }
+        }
+      },
+      "all_regimes": {
+        "cost_per_day": 39.10499302455357,
+        "fill_rate": 0.8772020539777584,
+        "worst_store_fill": 0.8434290633106583,
+        "stockout_store_days": 42.0078125,
+        "lost_units": 291.97265625,
+        "mean_network_stock": 41.617396763392854,
+        "ending_inventory_units": 30.61328125,
+        "supplier_rationing_days": 18.93359375,
+        "volume_weighted_fill_rate": 0.8751807703740319,
+        "cost_components_per_day": {
+          "holding": 9.988175223214284,
+          "lost_sales": 13.555873325892858,
+          "purchase": 12.561279296875,
+          "order": 2.999665178571431
+        }
+      }
+    },
+    "lead_time_service": {
+      "per_regime": {
+        "nominal": {
+          "cost_per_day": 32.65747488839286,
+          "fill_rate": 0.9381598161051949,
+          "worst_store_fill": 0.906743797283348,
+          "stockout_store_days": 25.578125,
+          "lost_units": 137.078125,
+          "mean_network_stock": 44.1953125,
+          "ending_inventory_units": 21.875,
+          "supplier_rationing_days": 9.078125,
+          "volume_weighted_fill_rate": 0.9378761914203572,
+          "cost_components_per_day": {
+            "holding": 10.606874999999999,
+            "lost_sales": 6.364341517857143,
+            "purchase": 12.64580078125,
+            "order": 3.0404575892857166
+          }
+        },
+        "promotion": {
+          "cost_per_day": 40.21736049107143,
+          "fill_rate": 0.8958442254352758,
+          "worst_store_fill": 0.8548835809499002,
+          "stockout_store_days": 34.859375,
+          "lost_units": 259.109375,
+          "mean_network_stock": 48.65736607142857,
+          "ending_inventory_units": 31.15625,
+          "supplier_rationing_days": 18.15625,
+          "volume_weighted_fill_rate": 0.8951736780555644,
+          "cost_components_per_day": {
+            "holding": 11.677767857142856,
+            "lost_sales": 12.030078125000001,
+            "purchase": 13.5990234375,
+            "order": 2.910491071428573
+          }
+        },
+        "delay": {
+          "cost_per_day": 37.203323102678574,
+          "fill_rate": 0.8626167683938901,
+          "worst_store_fill": 0.8353655725182623,
+          "stockout_store_days": 49.6875,
+          "lost_units": 304.140625,
+          "mean_network_stock": 34.765345982142854,
+          "ending_inventory_units": 31.65625,
+          "supplier_rationing_days": 21.078125,
+          "volume_weighted_fill_rate": 0.8621634635811299,
+          "cost_components_per_day": {
+            "holding": 8.343683035714285,
+            "lost_sales": 14.120814732142858,
+            "purchase": 11.66279296875,
+            "order": 3.076032366071431
+          }
+        },
+        "combined": {
+          "cost_per_day": 46.34181361607143,
+          "fill_rate": 0.8121874059766728,
+          "worst_store_fill": 0.7767233024911226,
+          "stockout_store_days": 57.90625,
+          "lost_units": 467.5625,
+          "mean_network_stock": 38.8515625,
+          "ending_inventory_units": 37.765625,
+          "supplier_rationing_days": 27.421875,
+          "volume_weighted_fill_rate": 0.810841050602105,
+          "cost_components_per_day": {
+            "holding": 9.324375,
+            "lost_sales": 21.70825892857143,
+            "purchase": 12.3375,
+            "order": 2.971679687500002
+          }
+        }
+      },
+      "all_regimes": {
+        "cost_per_day": 39.10499302455357,
+        "fill_rate": 0.8772020539777584,
+        "worst_store_fill": 0.8434290633106583,
+        "stockout_store_days": 42.0078125,
+        "lost_units": 291.97265625,
+        "mean_network_stock": 41.617396763392854,
+        "ending_inventory_units": 30.61328125,
+        "supplier_rationing_days": 18.93359375,
+        "volume_weighted_fill_rate": 0.8751807703740319,
+        "cost_components_per_day": {
+          "holding": 9.988175223214284,
+          "lost_sales": 13.555873325892858,
+          "purchase": 12.561279296875,
+          "order": 2.999665178571431
+        }
+      }
+    },
+    "ppo": {
+      "per_regime": {
+        "nominal": {
+          "cost_per_day": 34.092430245535716,
+          "fill_rate": 0.9448940122231297,
+          "worst_store_fill": 0.9126113651379326,
+          "stockout_store_days": 21.65,
+          "lost_units": 122.05,
+          "mean_network_stock": 52.847935267857146,
+          "ending_inventory_units": 21.6375,
+          "supplier_rationing_days": 10.425,
+          "volume_weighted_fill_rate": 0.9446869379257602,
+          "cost_components_per_day": {
+            "holding": 12.683504464285715,
+            "lost_sales": 5.666607142857143,
+            "purchase": 12.7382421875,
+            "order": 3.0040764508928595
+          }
+        },
+        "promotion": {
+          "cost_per_day": 41.16959709821428,
+          "fill_rate": 0.9058273437712666,
+          "worst_store_fill": 0.861582442892343,
+          "stockout_store_days": 29.940625,
+          "lost_units": 234.278125,
+          "mean_network_stock": 56.88069196428571,
+          "ending_inventory_units": 31.746875,
+          "supplier_rationing_days": 19.615625,
+          "volume_weighted_fill_rate": 0.9052195075697715,
+          "cost_components_per_day": {
+            "holding": 13.651366071428573,
+            "lost_sales": 10.877198660714287,
+            "purchase": 13.75791015625,
+            "order": 2.8831222098214306
+          }
+        },
+        "delay": {
+          "cost_per_day": 37.70923549107143,
+          "fill_rate": 0.8749842278530447,
+          "worst_store_fill": 0.8338842745106593,
+          "stockout_store_days": 43.86875,
+          "lost_units": 276.734375,
+          "mean_network_stock": 41.568917410714285,
+          "ending_inventory_units": 31.140625,
+          "supplier_rationing_days": 22.578125,
+          "volume_weighted_fill_rate": 0.8745839765468991,
+          "cost_components_per_day": {
+            "holding": 9.97654017857143,
+            "lost_sales": 12.848381696428572,
+            "purchase": 11.830859375,
+            "order": 3.0534542410714307
+          }
+        },
+        "combined": {
+          "cost_per_day": 46.604094866071435,
+          "fill_rate": 0.8245992061615046,
+          "worst_store_fill": 0.7740716614377582,
+          "stockout_store_days": 52.21875,
+          "lost_units": 436.728125,
+          "mean_network_stock": 45.17059151785715,
+          "ending_inventory_units": 37.24375,
+          "supplier_rationing_days": 28.68125,
+          "volume_weighted_fill_rate": 0.8233155283036758,
+          "cost_components_per_day": {
+            "holding": 10.840941964285715,
+            "lost_sales": 20.276662946428573,
+            "purchase": 12.526953125,
+            "order": 2.9595368303571448
+          }
+        }
+      },
+      "all_regimes": {
+        "cost_per_day": 39.89383942522322,
+        "fill_rate": 0.8875761975022364,
+        "worst_store_fill": 0.8455374359946732,
+        "stockout_store_days": 36.91953125,
+        "lost_units": 267.44765625,
+        "mean_network_stock": 49.117034040178574,
+        "ending_inventory_units": 30.4421875,
+        "supplier_rationing_days": 20.325,
+        "volume_weighted_fill_rate": 0.8856652850744624,
+        "cost_components_per_day": {
+          "holding": 11.788088169642858,
+          "lost_sales": 12.417212611607145,
+          "purchase": 12.7134912109375,
+          "order": 2.9750474330357166
+        }
+      }
+    },
+    "service_ppo": {
+      "per_regime": {
+        "nominal": {
+          "cost_per_day": 36.37137220982143,
+          "fill_rate": 0.969248567242286,
+          "worst_store_fill": 0.9265222119738461,
+          "stockout_store_days": 13.53125,
+          "lost_units": 68.1625,
+          "mean_network_stock": 71.47633928571429,
+          "ending_inventory_units": 21.265625,
+          "supplier_rationing_days": 13.5875,
+          "volume_weighted_fill_rate": 0.9691087538415782,
+          "cost_components_per_day": {
+            "holding": 17.15432142857143,
+            "lost_sales": 3.1646875000000003,
+            "purchase": 13.072714843750001,
+            "order": 2.979648437500002
+          }
+        },
+        "promotion": {
+          "cost_per_day": 42.033234933035715,
+          "fill_rate": 0.9370158901989217,
+          "worst_store_fill": 0.8757168804281511,
+          "stockout_store_days": 21.775,
+          "lost_units": 156.790625,
+          "mean_network_stock": 73.35424107142856,
+          "ending_inventory_units": 33.953125,
+          "supplier_rationing_days": 23.315625,
+          "volume_weighted_fill_rate": 0.9365681595499226,
+          "cost_components_per_day": {
+            "holding": 17.605017857142858,
+            "lost_sales": 7.279564732142857,
+            "purchase": 14.25599609375,
+            "order": 2.8926562500000017
+          }
+        },
+        "delay": {
+          "cost_per_day": 37.58266908482143,
+          "fill_rate": 0.914114480052444,
+          "worst_store_fill": 0.8619838400772359,
+          "stockout_store_days": 33.315625,
+          "lost_units": 190.284375,
+          "mean_network_stock": 55.5609375,
+          "ending_inventory_units": 28.90625,
+          "supplier_rationing_days": 26.11875,
+          "volume_weighted_fill_rate": 0.913763118016117,
+          "cost_components_per_day": {
+            "holding": 13.334624999999999,
+            "lost_sales": 8.834631696428572,
+            "purchase": 12.35720703125,
+            "order": 3.0562053571428596
+          }
+        },
+        "combined": {
+          "cost_per_day": 45.81570814732143,
+          "fill_rate": 0.8611899072878415,
+          "worst_store_fill": 0.7973863508656158,
+          "stockout_store_days": 43.403125,
+          "lost_units": 346.178125,
+          "mean_network_stock": 56.89319196428571,
+          "ending_inventory_units": 37.96875,
+          "supplier_rationing_days": 32.571875,
+          "volume_weighted_fill_rate": 0.8599487973703341,
+          "cost_components_per_day": {
+            "holding": 13.654366071428573,
+            "lost_sales": 16.07255580357143,
+            "purchase": 13.097421875,
+            "order": 2.991364397321431
+          }
+        }
+      },
+      "all_regimes": {
+        "cost_per_day": 40.45074609375,
+        "fill_rate": 0.9203922111953734,
+        "worst_store_fill": 0.8654023208362123,
+        "stockout_store_days": 28.00625,
+        "lost_units": 190.35390625,
+        "mean_network_stock": 64.32117745535714,
+        "ending_inventory_units": 30.5234375,
+        "supplier_rationing_days": 23.8984375,
+        "volume_weighted_fill_rate": 0.9186231058771663,
+        "cost_components_per_day": {
+          "holding": 15.437082589285714,
+          "lost_sales": 8.837859933035714,
+          "purchase": 13.1958349609375,
+          "order": 2.979968610491073
+        }
+      }
+    }
+  },
+  "service_ppo_minus_ppo": {
+    "all_regimes": {
+      "cost_per_day": {
+        "mean": 0.556906668526787,
+        "seed_bootstrap_95": [
+          -0.2987593470982134,
+          1.342151785714286
+        ],
+        "training_seed_differences": [
+          1.5727232142857162,
+          -0.12717773437499602,
+          0.9091350446428592,
+          1.3280887276785691,
+          -0.8982359095982133
+        ]
+      },
+      "fill_rate": {
+        "mean": 0.03281601369313689,
+        "seed_bootstrap_95": [
+          0.022415667635150283,
+          0.0432163597511235
+        ],
+        "training_seed_differences": [
+          0.02042668712047535,
+          0.04790146869008949,
+          0.0230306997427715,
+          0.025163564449257714,
+          0.04755764846309041
+        ]
+      },
+      "worst_store_fill": {
+        "mean": 0.019864884841538987,
+        "seed_bootstrap_95": [
+          0.001848561547066052,
+          0.03879866987640464
+        ],
+        "training_seed_differences": [
+          -0.0005505449815864649,
+          0.04266125495191053,
+          0.004982575291748392,
+          0.002680661203377399,
+          0.04955047774224508
+        ]
+      }
+    },
+    "nominal": {
+      "cost_per_day": {
+        "mean": 2.278941964285714,
+        "seed_bootstrap_95": [
+          1.4311674107142835,
+          3.03006752232143
+        ],
+        "training_seed_differences": [
+          3.3511802455357156,
+          2.2448018973214303,
+          2.018585379464284,
+          3.101587611607144,
+          0.6785546874999966
+        ]
+      },
+      "fill_rate": {
+        "mean": 0.02435455501915631,
+        "seed_bootstrap_95": [
+          0.013954878553053884,
+          0.03542590072028804
+        ],
+        "training_seed_differences": [
+          0.010051762752702142,
+          0.03591109549663596,
+          0.018270237587330485,
+          0.015700314836267326,
+          0.04183936442284564
+        ]
+      },
+      "worst_store_fill": {
+        "mean": 0.013910846835913482,
+        "seed_bootstrap_95": [
+          0.001452952605931812,
+          0.027672411861272582
+        ],
+        "training_seed_differences": [
+          -0.0019018267456403226,
+          0.027835915775666242,
+          0.004632937698494044,
+          0.003217739411222831,
+          0.035769468039824615
+        ]
+      }
+    },
+    "promotion": {
+      "cost_per_day": {
+        "mean": 0.863637834821428,
+        "seed_bootstrap_95": [
+          -0.06417522321428777,
+          1.7047762276785718
+        ],
+        "training_seed_differences": [
+          1.8337165178571482,
+          0.026263950892854382,
+          1.4326590401785708,
+          1.711894531249996,
+          -0.6863448660714297
+        ]
+      },
+      "fill_rate": {
+        "mean": 0.03118854642765505,
+        "seed_bootstrap_95": [
+          0.02071985298744423,
+          0.04165723986786587
+        ],
+        "training_seed_differences": [
+          0.019601730176607268,
+          0.046663274103085906,
+          0.020481040338137246,
+          0.02343372390773213,
+          0.045762963612712704
+        ]
+      },
+      "worst_store_fill": {
+        "mean": 0.014134437535808054,
+        "seed_bootstrap_95": [
+          0.0006438073573131308,
+          0.02847637532505549
+        ],
+        "training_seed_differences": [
+          -0.0019002672898671413,
+          0.030488419067574712,
+          0.0036695393899977002,
+          0.0016750159881511184,
+          0.036739480523183876
+        ]
+      }
+    },
+    "delay": {
+      "cost_per_day": {
+        "mean": -0.12656640624999937,
+        "seed_bootstrap_95": [
+          -1.002912388392859,
+          0.6936378348214305
+        ],
+        "training_seed_differences": [
+          0.973161272321434,
+          -0.9015401785714303,
+          0.23889787946428953,
+          0.6414843749999974,
+          -1.5848353794642875
+        ]
+      },
+      "fill_rate": {
+        "mean": 0.03913025219939927,
+        "seed_bootstrap_95": [
+          0.027739516358078965,
+          0.05052098804071958
+        ],
+        "training_seed_differences": [
+          0.02579780492705075,
+          0.05631883989028352,
+          0.027930729563083734,
+          0.031240512810125853,
+          0.05436337380645251
+        ]
+      },
+      "worst_store_fill": {
+        "mean": 0.028099565566576536,
+        "seed_bootstrap_95": [
+          0.003010767950020887,
+          0.054222009071892695
+        ],
+        "training_seed_differences": [
+          8.874491525046047e-05,
+          0.06070309497379345,
+          0.0069173317631213704,
+          0.0039795090782410725,
+          0.06880914710247632
+        ]
+      }
+    },
+    "combined": {
+      "cost_per_day": {
+        "mean": -0.7883867187499988,
+        "seed_bootstrap_95": [
+          -1.5865585937499986,
+          0.0031707589285730363
+        ],
+        "training_seed_differences": [
+          0.13283482142857395,
+          -1.8782366071428598,
+          -0.05360212053571445,
+          -0.1426116071428538,
+          -2.0003180803571396
+        ]
+      },
+      "fill_rate": {
+        "mean": 0.036590701126337,
+        "seed_bootstrap_95": [
+          0.026734438091811485,
+          0.0465316676893899
+        ],
+        "training_seed_differences": [
+          0.026255450625541243,
+          0.052712665270352455,
+          0.02544079148253453,
+          0.03027970624290588,
+          0.04826489201035089
+        ]
+      },
+      "worst_store_fill": {
+        "mean": 0.023314689427857704,
+        "seed_bootstrap_95": [
+          0.0022867182749982005,
+          0.04482388324739761
+        ],
+        "training_seed_differences": [
+          0.0015111691939108107,
+          0.051617589990607615,
+          0.0047104923153802325,
+          0.0018503803358945747,
+          0.05688381530349529
+        ]
+      }
+    }
+  }
+}
