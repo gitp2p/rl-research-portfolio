@@ -1,10 +1,15 @@
-# Reinforcement Learning Research Portfolio
+# Cluster Shadow Scheduler and RL Benchmarks
 
-Six reinforcement learning studies covering operations decisions, deep policy optimization, tabular control, and automatic curriculum design. Each study includes training code, recorded results, and instructions to reproduce them on a CPU.
+A deployable decision service for batch jobs. An authenticated API recommends placements within CPU and memory limits, records decisions for safe retries, and scores a trained reinforcement learning policy in shadow mode. The replay CLI runs both policies on the same workload to compare deadline misses, queue wait, and resource utilization.
 
-## Cluster Shadow Scheduler
+The repository also includes six reinforcement learning benchmarks with training code, baseline comparisons, and recorded results.
 
-[Run the scheduler](projects/cluster-scheduling/service/) as a Docker service or compare its policies with the replay CLI. A deadline and best-fit rule provides the primary recommendation. A trained CQL candidate runs in shadow mode and can be replayed on the same workload in a separate simulator. See the [contributor guide](CONTRIBUTING.md) to submit a policy, trace, or integration.
+## Get started
+
+- [Start the service with Docker](projects/cluster-scheduling/service/#start-with-docker)
+- [Read the HTTP API contract](projects/cluster-scheduling/service/#http-contract)
+- [Replay a workload](projects/cluster-scheduling/service/#replay-a-workload)
+- [Contribute a policy, trace, or integration](CONTRIBUTING.md)
 
 ## Operations case studies
 
@@ -22,7 +27,7 @@ Six reinforcement learning studies covering operations decisions, deep policy op
 | [CartPole: PPO under dynamics shifts](projects/deep-rl/) | PyTorch actor-critic, 8 paired seeds, and 524,288 transitions per trained policy. | Dynamics randomization raised mean return from **307.4 to 377.6 steps** across four shifted settings. A fixed controller reached the 500-step cap. |
 | [Navigation: adaptive curriculum](projects/adaptive-curriculum/) | Goal-conditioned SARSA with 4 schedulers, paired seeds, and evaluation on unseen maps. | Uniform task sampling scored **47.11%** on held-out maps. Learning progress scored **42.23%**, with an interval for the difference that includes zero. |
 
-## Start here
+## Reproduce the studies
 
 Read each study for its run commands, seed allocation, per-run results, and limitations. The paired intervals describe variation across training seeds for the evaluation suites used in each study. Each experiment documents its own metric and budget.
 
