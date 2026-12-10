@@ -1,0 +1,21 @@
+# Versions used for the Python 3.13 Apple silicon CPU run.
+contourpy==1.4.0
+cycler==0.12.1
+filelock==4.4.2
+fonttools==4.69.1
+fsspec==2026.9.0
+Jinja2==3.1.6
+kiwisolver==1.5.1
+MarkupSafe==3.0.4
+matplotlib==3.10.7
+mpmath==1.3.0
+networkx==3.7
+numpy==2.3.5
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==2.9.0.post0
+setuptools==84.2.1
+sympy==1.14.0
+torch==2.10.0
+typing_extensions==4.16.0
