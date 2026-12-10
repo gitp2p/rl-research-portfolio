@@ -2,6 +2,10 @@
 
 Six reinforcement learning studies covering operations decisions, deep policy optimization, tabular control, and automatic curriculum design. Each study includes training code, recorded results, and instructions to reproduce them on a CPU.
 
+## Cluster Shadow Scheduler
+
+[Run the scheduler](projects/cluster-scheduling/service/) as a Docker service or compare its policies with the replay CLI. A deadline and best-fit rule provides the primary recommendation. A trained CQL candidate runs in shadow mode and can be replayed on the same workload in a separate simulator. See the [contributor guide](CONTRIBUTING.md) to submit a policy, trace, or integration.
+
 ## Operations case studies
 
 | Study | Decision and constraints | Evidence |

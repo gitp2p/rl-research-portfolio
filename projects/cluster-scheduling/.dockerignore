@@ -1,0 +1,10 @@
+# Allowlist the minimal runtime. Training data, logs, and local secrets stay out.
+**
+!Dockerfile
+!service-requirements.txt
+!environment.py
+!service/
+!service/**/*.py
+!service/model.json
+!service/examples/
+!service/examples/snapshot.json

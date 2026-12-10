@@ -1,5 +1,7 @@
 # Offline-to-online reinforcement learning for cluster scheduling
 
+The [Cluster Shadow Scheduler](service/) serves the deadline and best-fit policy from this study and uses a fixed CQL checkpoint as a challenger. The service includes Docker setup, an HTTP decision API, and a CLI to compare both policies on recorded workloads.
+
 Can a scheduler learn from logged dispatch decisions, then improve by interacting with a simulator? This study compares six PyTorch training strategies and four scripted controls under bursty arrivals, resource shifts, and job deadlines. It includes a synthetic workload generator, a capacity-constrained simulator, a reproducible logging pipeline, and a matched workload evaluation.
 
 ## Results

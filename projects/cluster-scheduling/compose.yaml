@@ -1,0 +1,30 @@
+services:
+  scheduler:
+    build: .
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: 1.0
+    stop_grace_period: 15s
+    ports:
+      - "127.0.0.1:${SCHEDULER_PORT:-8080}:8080"
+    environment:
+      SCHEDULER_TOKEN_FILE: /run/secrets/scheduler_token
+    secrets:
+      - scheduler_token
+    volumes:
+      - scheduler-data:/var/lib/cluster-scheduler
+
+secrets:
+  scheduler_token:
+    file: ${SCHEDULER_TOKEN_PATH:?Set SCHEDULER_TOKEN_PATH to an absolute host path}
+
+volumes:
+  scheduler-data:

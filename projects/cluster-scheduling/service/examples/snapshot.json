@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "tick": 12,
+  "horizon": 128,
+  "workers": [
+    {"id": "worker-1", "cpu": 8, "memory": 12, "running": [{"id": "job-running", "cpu": 3, "memory": 5, "remaining": 2}]},
+    {"id": "worker-2", "cpu": 6, "memory": 20, "running": []},
+    {"id": "worker-3", "cpu": 12, "memory": 12, "running": []},
+    {"id": "worker-4", "cpu": 8, "memory": 24, "running": []}
+  ],
+  "queue": [
+    {"id": "job-report", "cpu": 4, "memory": 5, "duration": 5, "priority": 1, "arrival": 11, "deadline": 24},
+    {"id": "job-urgent", "cpu": 5, "memory": 14, "duration": 4, "priority": 2, "arrival": 12, "deadline": 18}
+  ]
+}

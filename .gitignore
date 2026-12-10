@@ -8,3 +8,5 @@ __pycache__/
 .env.*
 wandb/
 reproduced-*
+projects/cluster-scheduling/*.sqlite3
+projects/cluster-scheduling/*.sqlite3-*

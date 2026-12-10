@@ -97,9 +97,13 @@ class ClusterEnv:
         self.horizon = index(horizon)
         self.done = True
 
-    def reset(self, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    def reset(self, seed: int, *, trace: tuple[tuple[Job, ...], ...] | None = None) -> tuple[np.ndarray, np.ndarray]:
         arrivals_seed, choice_seed = np.random.SeedSequence(seed).spawn(2)
-        self.trace = make_trace(self.regime, self.horizon, np.random.default_rng(arrivals_seed))
+        if trace is not None and len(trace) != self.horizon:
+            raise ValueError("The recorded trace must span the episode horizon")
+        self.trace = trace if trace is not None else make_trace(
+            self.regime, self.horizon, np.random.default_rng(arrivals_seed)
+        )
         self._choice_rng = np.random.default_rng(choice_seed)
         self.tick = 0
         self.done = False
