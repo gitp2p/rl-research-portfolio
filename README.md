@@ -1,10 +1,10 @@
-# Cluster Shadow Scheduler and RL Benchmarks
+# Reinforcement Learning Systems and Benchmarks
 
-A deployable decision service for batch jobs. An authenticated API recommends placements within CPU and memory limits, records decisions for safe retries, and scores a trained reinforcement learning policy in shadow mode. The replay CLI runs both policies on the same workload to compare deadline misses, queue wait, and resource utilization.
+Two deployable RL systems cover batch job scheduling and live peer network maintenance. Both include Docker quickstarts and automated integration checks. Six RL benchmarks include training code, baseline comparisons, and recorded results.
 
-The repository also includes six reinforcement learning benchmarks with training code, baseline comparisons, and recorded results.
+## Cluster Shadow Scheduler
 
-## Get started
+An authenticated decision API recommends batch job placements within CPU and memory limits, records decisions for safe retries, and scores a trained RL policy in shadow mode. The replay CLI compares deadline misses, queue wait, and resource utilization on the same workload.
 
 - [Start the service with Docker](projects/cluster-scheduling/service/#start-with-docker)
 - [Read the HTTP API contract](projects/cluster-scheduling/service/#http-contract)
@@ -13,9 +13,12 @@ The repository also includes six reinforcement learning benchmarks with training
 
 ## Adaptive Peer Maintenance with RL
 
-[Run the live peer network](projects/adaptive-peer-maintenance/) to see an RL controller manage optional repair budgets. Nodes relay events over TLS, apply short maintenance leases, and report real repair outcomes. Docker and CI cover authenticated delivery, controller downtime, and recovery after replacing peer containers.
+A live TLS peer network relays events across nodes and retries delivery from a durable queue. A Q-learning controller uses feedback from actual repairs to learn maintenance budgets, subject to health and resource limits. GitHub Actions verifies multi-hop delivery, controller downtime, and recovery after peer replacement.
 
-## Operations case studies
+- [Start the peer network with Docker](projects/adaptive-peer-maintenance/#run-the-full-system)
+- [Inspect policy decisions and rollout controls](projects/adaptive-peer-maintenance/#policy-and-rollout)
+
+## Operations RL
 
 | Study | Decision and constraints | Evidence |
 | --- | --- | --- |
