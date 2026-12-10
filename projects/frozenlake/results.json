@@ -1,0 +1,661 @@
+{
+  "environment": "Gymnasium FrozenLake-v1, slippery 4x4",
+  "gymnasium_version": "1.2.3",
+  "numpy_version": "2.3.5",
+  "training_runs": 10,
+  "training_episodes_per_run": 12000,
+  "final_evaluation_episodes_per_run_per_policy": 500,
+  "mean_goal_rates": {
+    "shortest_path": 0.0444,
+    "q_learning": 0.7332
+  },
+  "mean_paired_gain": 0.6888,
+  "paired_seed_bootstrap_95_percent_ci": [
+    0.6679999999999999,
+    0.7061999999999999
+  ],
+  "seeds_beating_baseline": 10,
+  "exact_shortest_path_goal_rate": 0.044791666661540525,
+  "exact_q_learning_mean_goal_rate": 0.7313690963583332,
+  "exact_finite_horizon_optimal_goal_rate": 0.7441902878292692,
+  "fixed_baseline_actions": [
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0,
+    2,
+    2,
+    0
+  ],
+  "per_seed": [
+    {
+      "training_seed": 0,
+      "shortest_path": {
+        "goal": 15,
+        "hole": 485,
+        "timeout": 0,
+        "goal_rate": 0.03,
+        "mean_steps": 4.86
+      },
+      "q_learning": {
+        "goal": 323,
+        "hole": 117,
+        "timeout": 60,
+        "goal_rate": 0.646,
+        "mean_steps": 45.908
+      },
+      "exact_q_learning_goal_rate": 0.6522068837549896,
+      "checkpoint_curve": [
+        {
+          "episode": 0,
+          "goal_rate": 0.0
+        },
+        {
+          "episode": 500,
+          "goal_rate": 0.645
+        },
+        {
+          "episode": 2000,
+          "goal_rate": 0.185
+        },
+        {
+          "episode": 5000,
+          "goal_rate": 0.71
+        },
+        {
+          "episode": 9000,
+          "goal_rate": 0.74
+        },
+        {
+          "episode": 12000,
+          "goal_rate": 0.595
+        }
+      ],
+      "learned_actions": [
+        0,
+        3,
+        3,
+        3,
+        0,
+        0,
+        2,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "training_seed": 1,
+      "shortest_path": {
+        "goal": 26,
+        "hole": 474,
+        "timeout": 0,
+        "goal_rate": 0.052,
+        "mean_steps": 5.306
+      },
+      "q_learning": {
+        "goal": 359,
+        "hole": 83,
+        "timeout": 58,
+        "goal_rate": 0.718,
+        "mean_steps": 43.974
+      },
+      "exact_q_learning_goal_rate": 0.7401648977587048,
+      "checkpoint_curve": [
+        {
+          "episode": 0,
+          "goal_rate": 0.0
+        },
+        {
+          "episode": 500,
+          "goal_rate": 0.5
+        },
+        {
+          "episode": 2000,
+          "goal_rate": 0.505
+        },
+        {
+          "episode": 5000,
+          "goal_rate": 0.62
+        },
+        {
+          "episode": 9000,
+          "goal_rate": 0.7
+        },
+        {
+          "episode": 12000,
+          "goal_rate": 0.71
+        }
+      ],
+      "learned_actions": [
+        0,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "training_seed": 2,
+      "shortest_path": {
+        "goal": 29,
+        "hole": 471,
+        "timeout": 0,
+        "goal_rate": 0.058,
+        "mean_steps": 5.086
+      },
+      "q_learning": {
+        "goal": 365,
+        "hole": 95,
+        "timeout": 40,
+        "goal_rate": 0.73,
+        "mean_steps": 44.336
+      },
+      "exact_q_learning_goal_rate": 0.7401648977587048,
+      "checkpoint_curve": [
+        {
+          "episode": 0,
+          "goal_rate": 0.0
+        },
+        {
+          "episode": 500,
+          "goal_rate": 0.37
+        },
+        {
+          "episode": 2000,
+          "goal_rate": 0.605
+        },
+        {
+          "episode": 5000,
+          "goal_rate": 0.77
+        },
+        {
+          "episode": 9000,
+          "goal_rate": 0.77
+        },
+        {
+          "episode": 12000,
+          "goal_rate": 0.77
+        }
+      ],
+      "learned_actions": [
+        0,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "training_seed": 3,
+      "shortest_path": {
+        "goal": 22,
+        "hole": 478,
+        "timeout": 0,
+        "goal_rate": 0.044,
+        "mean_steps": 5.314
+      },
+      "q_learning": {
+        "goal": 380,
+        "hole": 76,
+        "timeout": 44,
+        "goal_rate": 0.76,
+        "mean_steps": 44.96
+      },
+      "exact_q_learning_goal_rate": 0.7401648977587048,
+      "checkpoint_curve": [
+        {
+          "episode": 0,
+          "goal_rate": 0.0
+        },
+        {
+          "episode": 500,
+          "goal_rate": 0.295
+        },
+        {
+          "episode": 2000,
+          "goal_rate": 0.365
+        },
+        {
+          "episode": 5000,
+          "goal_rate": 0.71
+        },
+        {
+          "episode": 9000,
+          "goal_rate": 0.7
+        },
+        {
+          "episode": 12000,
+          "goal_rate": 0.7
+        }
+      ],
+      "learned_actions": [
+        0,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "training_seed": 4,
+      "shortest_path": {
+        "goal": 29,
+        "hole": 471,
+        "timeout": 0,
+        "goal_rate": 0.058,
+        "mean_steps": 5.326
+      },
+      "q_learning": {
+        "goal": 383,
+        "hole": 74,
+        "timeout": 43,
+        "goal_rate": 0.766,
+        "mean_steps": 42.278
+      },
+      "exact_q_learning_goal_rate": 0.7401648977587048,
+      "checkpoint_curve": [
+        {
+          "episode": 0,
+          "goal_rate": 0.0
+        },
+        {
+          "episode": 500,
+          "goal_rate": 0.225
+        },
+        {
+          "episode": 2000,
+          "goal_rate": 0.74
+        },
+        {
+          "episode": 5000,
+          "goal_rate": 0.55
+        },
+        {
+          "episode": 9000,
+          "goal_rate": 0.75
+        },
+        {
+          "episode": 12000,
+          "goal_rate": 0.75
+        }
+      ],
+      "learned_actions": [
+        0,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "training_seed": 5,
+      "shortest_path": {
+        "goal": 22,
+        "hole": 478,
+        "timeout": 0,
+        "goal_rate": 0.044,
+        "mean_steps": 5.172
+      },
+      "q_learning": {
+        "goal": 377,
+        "hole": 78,
+        "timeout": 45,
+        "goal_rate": 0.754,
+        "mean_steps": 44.122
+      },
+      "exact_q_learning_goal_rate": 0.7401648977587048,
+      "checkpoint_curve": [
+        {
+          "episode": 0,
+          "goal_rate": 0.0
+        },
+        {
+          "episode": 500,
+          "goal_rate": 0.31
+        },
+        {
+          "episode": 2000,
+          "goal_rate": 0.6
+        },
+        {
+          "episode": 5000,
+          "goal_rate": 0.51
+        },
+        {
+          "episode": 9000,
+          "goal_rate": 0.775
+        },
+        {
+          "episode": 12000,
+          "goal_rate": 0.775
+        }
+      ],
+      "learned_actions": [
+        0,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "training_seed": 6,
+      "shortest_path": {
+        "goal": 20,
+        "hole": 480,
+        "timeout": 0,
+        "goal_rate": 0.04,
+        "mean_steps": 4.888
+      },
+      "q_learning": {
+        "goal": 365,
+        "hole": 82,
+        "timeout": 53,
+        "goal_rate": 0.73,
+        "mean_steps": 47.016
+      },
+      "exact_q_learning_goal_rate": 0.7401648977587048,
+      "checkpoint_curve": [
+        {
+          "episode": 0,
+          "goal_rate": 0.0
+        },
+        {
+          "episode": 500,
+          "goal_rate": 0.195
+        },
+        {
+          "episode": 2000,
+          "goal_rate": 0.61
+        },
+        {
+          "episode": 5000,
+          "goal_rate": 0.66
+        },
+        {
+          "episode": 9000,
+          "goal_rate": 0.73
+        },
+        {
+          "episode": 12000,
+          "goal_rate": 0.73
+        }
+      ],
+      "learned_actions": [
+        0,
+        3,
+        3,
+        3,
+        0,
+        0,
+        2,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "training_seed": 7,
+      "shortest_path": {
+        "goal": 25,
+        "hole": 475,
+        "timeout": 0,
+        "goal_rate": 0.05,
+        "mean_steps": 5.158
+      },
+      "q_learning": {
+        "goal": 365,
+        "hole": 91,
+        "timeout": 44,
+        "goal_rate": 0.73,
+        "mean_steps": 43.888
+      },
+      "exact_q_learning_goal_rate": 0.7401648977587048,
+      "checkpoint_curve": [
+        {
+          "episode": 0,
+          "goal_rate": 0.0
+        },
+        {
+          "episode": 500,
+          "goal_rate": 0.205
+        },
+        {
+          "episode": 2000,
+          "goal_rate": 0.595
+        },
+        {
+          "episode": 5000,
+          "goal_rate": 0.72
+        },
+        {
+          "episode": 9000,
+          "goal_rate": 0.73
+        },
+        {
+          "episode": 12000,
+          "goal_rate": 0.72
+        }
+      ],
+      "learned_actions": [
+        0,
+        3,
+        3,
+        3,
+        0,
+        0,
+        2,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "training_seed": 8,
+      "shortest_path": {
+        "goal": 15,
+        "hole": 485,
+        "timeout": 0,
+        "goal_rate": 0.03,
+        "mean_steps": 5.018
+      },
+      "q_learning": {
+        "goal": 365,
+        "hole": 80,
+        "timeout": 55,
+        "goal_rate": 0.73,
+        "mean_steps": 45.464
+      },
+      "exact_q_learning_goal_rate": 0.7401648977587048,
+      "checkpoint_curve": [
+        {
+          "episode": 0,
+          "goal_rate": 0.0
+        },
+        {
+          "episode": 500,
+          "goal_rate": 0.07
+        },
+        {
+          "episode": 2000,
+          "goal_rate": 0.755
+        },
+        {
+          "episode": 5000,
+          "goal_rate": 0.79
+        },
+        {
+          "episode": 9000,
+          "goal_rate": 0.79
+        },
+        {
+          "episode": 12000,
+          "goal_rate": 0.755
+        }
+      ],
+      "learned_actions": [
+        0,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "training_seed": 9,
+      "shortest_path": {
+        "goal": 19,
+        "hole": 481,
+        "timeout": 0,
+        "goal_rate": 0.038,
+        "mean_steps": 5.15
+      },
+      "q_learning": {
+        "goal": 384,
+        "hole": 60,
+        "timeout": 56,
+        "goal_rate": 0.768,
+        "mean_steps": 43.312
+      },
+      "exact_q_learning_goal_rate": 0.7401648977587048,
+      "checkpoint_curve": [
+        {
+          "episode": 0,
+          "goal_rate": 0.0
+        },
+        {
+          "episode": 500,
+          "goal_rate": 0.47
+        },
+        {
+          "episode": 2000,
+          "goal_rate": 0.755
+        },
+        {
+          "episode": 5000,
+          "goal_rate": 0.76
+        },
+        {
+          "episode": 9000,
+          "goal_rate": 0.755
+        },
+        {
+          "episode": 12000,
+          "goal_rate": 0.755
+        }
+      ],
+      "learned_actions": [
+        0,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "mean_return_by_condition": {
+    "nominal": {
+      "nominal": 322.71875,
+      "short_high_g_weak": 343.734375,
+      "long_low_g_strong": 282.89453125,
+      "short_low_g_strong": 269.37109375,
+      "long_high_g_weak": 333.4765625
+    },
+    "randomized": {
+      "nominal": 350.85546875,
+      "short_high_g_weak": 341.52734375,
+      "long_low_g_strong": 349.8046875,
+      "short_low_g_strong": 428.32421875,
+      "long_high_g_weak": 390.79296875
+    },
+    "random": {
+      "nominal": 22.4375,
+      "short_high_g_weak": 14.75,
+      "long_low_g_strong": 23.4375,
+      "short_low_g_strong": 11.8125,
+      "long_high_g_weak": 30.4375
+    },
+    "heuristic": {
+      "nominal": 500.0,
+      "short_high_g_weak": 500.0,
+      "long_low_g_strong": 500.0,
+      "short_low_g_strong": 500.0,
+      "long_high_g_weak": 500.0
+    }
+  },
+  "mean_return_over_shifted_conditions": {
+    "nominal": 307.369140625,
+    "randomized": 377.6123046875,
+    "random": 20.109375,
+    "heuristic": 500.0
+  },
+  "delta_randomized_minus_nominal_shifted": {
+    "mean": 70.2431640625,
+    "seed_bootstrap_95_percent": [
+      8.726635742187504,
+      126.85771484374963
+    ],
+    "by_seed": {
+      "11": 41.6328125,
+      "22": 200.1953125,
+      "33": 88.7734375,
+      "44": -99.53125,
+      "55": 121.1015625,
+      "66": 18.921875,
+      "77": 45.1484375,
+      "88": 145.703125
+    }
+  },
+  "time_cap_rate": {
+    "nominal": {
+      "nominal": 0.375,
+      "short_high_g_weak": 0.3515625,
+      "long_low_g_strong": 0.21875,
+      "short_low_g_strong": 0.1953125,
+      "long_high_g_weak": 0.375
+    },
+    "randomized": {
+      "nominal": 0.35546875,
+      "short_high_g_weak": 0.33203125,
+      "long_low_g_strong": 0.28125,
+      "short_low_g_strong": 0.484375,
+      "long_high_g_weak": 0.5
+    }
+  },
+  "total_training_seconds": {
+    "nominal": 145.22,
+    "randomized": 139.9
+  }
+}
