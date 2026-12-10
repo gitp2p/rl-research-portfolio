@@ -1,0 +1,91 @@
+name: Adaptive Peer Maintenance with RL
+
+on:
+  pull_request:
+    paths: ["projects/adaptive-peer-maintenance/**", ".github/workflows/adaptive-peer-maintenance.yml"]
+  push:
+    branches: [main]
+    paths: ["projects/adaptive-peer-maintenance/**", ".github/workflows/adaptive-peer-maintenance.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controller:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      COMPOSE_PROJECT_NAME: adaptive-peer-maintenance-ci
+      PEER_RL_PORT: "18095"
+    defaults:
+      run:
+        working-directory: projects/adaptive-peer-maintenance
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify controller and worker behavior
+        run: python3 -m unittest discover -s tests -v
+      - name: Prepare temporary node credentials
+        run: |
+          umask 077
+          work=$(mktemp -d "$RUNNER_TEMP/peer-maintenance-check.XXXXXX")
+          python3 -c 'import json,secrets; t=secrets.token_urlsafe; print(json.dumps({"nodes":{"node-a":t(32),"node-b":t(32)},"metrics_token":t(32)}))' > "$work/secrets.json"
+          chmod 0444 "$work/secrets.json"
+          printf 'PEER_RL_SECRETS_PATH=%s\nPEER_RL_VERIFY_DIR=%s\n' "$work/secrets.json" "$work" >> "$GITHUB_ENV"
+      - name: Start the nonroot controller
+        run: |
+          docker compose up --build --detach --wait --wait-timeout 60
+          docker compose exec -T controller python -c 'import os; assert os.getuid() == 10001'
+      - name: Verify serving behavior and durable retries
+        run: |
+          python3 verify_service.py --base-url "http://127.0.0.1:$PEER_RL_PORT" --secrets-file "$PEER_RL_SECRETS_PATH" --record-out "$PEER_RL_VERIFY_DIR/lease.json"
+          docker compose down
+          docker compose up --detach --wait --wait-timeout 60
+          python3 verify_service.py --base-url "http://127.0.0.1:$PEER_RL_PORT" --secrets-file "$PEER_RL_SECRETS_PATH" --verify-restart "$PEER_RL_VERIFY_DIR/lease.json"
+      - name: Print controller logs on failure
+        if: failure() && env.PEER_RL_SECRETS_PATH != ''
+        run: docker compose logs --no-color
+      - name: Remove temporary resources
+        if: always() && env.PEER_RL_SECRETS_PATH != ''
+        run: docker compose down --volumes --remove-orphans
+
+  overlay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      COMPOSE_PROJECT_NAME: adaptive-peer-overlay-ci
+    defaults:
+      run:
+        working-directory: projects/adaptive-peer-maintenance
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Provision a private TLS deployment
+        run: |
+          work=$(mktemp -d "$RUNNER_TEMP/adaptive-peer-overlay.XXXXXX")
+          python3 provision_overlay.py --output "$work/config"
+          printf 'PEER_RL_OVERLAY_CONFIG=%s\nPEER_RL_VERIFY_DIR=%s\n' "$work/config" "$work" >> "$GITHUB_ENV"
+      - name: Verify live delivery and durable policy feedback
+        run: |
+          docker compose -f compose.overlay.yaml up --build --detach --wait --wait-timeout 90
+          python3 verify_overlay.py --config-dir "$PEER_RL_OVERLAY_CONFIG" --record-out "$PEER_RL_VERIFY_DIR/event.json"
+          docker compose -f compose.overlay.yaml exec -T controller python -m peer_maintenance.policy_status --node node-b > "$PEER_RL_VERIFY_DIR/policy.json"
+          python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["retained_feedback"] > 0 and p["observed_nonzero_budgets"]' "$PEER_RL_VERIFY_DIR/policy.json"
+      - name: Verify delivery during controller downtime
+        run: |
+          docker compose -f compose.overlay.yaml stop controller
+          python3 verify_overlay.py --config-dir "$PEER_RL_OVERLAY_CONFIG" --verify-controller-down "$PEER_RL_VERIFY_DIR/event.json"
+      - name: Verify delivery and state after node replacement
+        run: |
+          docker compose -f compose.overlay.yaml up --detach --wait --wait-timeout 60 controller
+          docker compose -f compose.overlay.yaml up --detach --no-deps --force-recreate --wait --wait-timeout 90 node-b node-c
+          python3 verify_overlay.py --config-dir "$PEER_RL_OVERLAY_CONFIG" --verify-restart "$PEER_RL_VERIFY_DIR/event.json"
+      - name: Print overlay logs on failure
+        if: failure() && env.PEER_RL_OVERLAY_CONFIG != ''
+        run: docker compose -f compose.overlay.yaml logs --no-color
+      - name: Remove temporary resources
+        if: always() && env.PEER_RL_OVERLAY_CONFIG != ''
+        run: docker compose -f compose.overlay.yaml down --volumes --remove-orphans

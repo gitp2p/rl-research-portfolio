@@ -1,0 +1,28 @@
+services:
+  controller:
+    build: .
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 1.0
+    stop_grace_period: 15s
+    ports:
+      - "127.0.0.1:${PEER_RL_PORT:-8095}:8095"
+    environment:
+      PEER_RL_SECRETS_FILE: /run/secrets/peer_maintenance_credentials
+      PEER_RL_MODE: ${PEER_RL_MODE:-baseline}
+    secrets: [peer_maintenance_credentials]
+    volumes:
+      - controller-data:/var/lib/peer-maintenance
+
+secrets:
+  peer_maintenance_credentials:
+    file: ${PEER_RL_SECRETS_PATH:?Set PEER_RL_SECRETS_PATH to a credentials file}
+
+volumes:
+  controller-data:

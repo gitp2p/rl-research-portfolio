@@ -10,3 +10,5 @@ wandb/
 reproduced-*
 projects/cluster-scheduling/*.sqlite3
 projects/cluster-scheduling/*.sqlite3-*
+projects/adaptive-peer-maintenance/*.sqlite3
+projects/adaptive-peer-maintenance/*.sqlite3-*

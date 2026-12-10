@@ -11,6 +11,10 @@ The repository also includes six reinforcement learning benchmarks with training
 - [Replay a workload](projects/cluster-scheduling/service/#replay-a-workload)
 - [Contribute a policy, trace, or integration](CONTRIBUTING.md)
 
+## Adaptive Peer Maintenance with RL
+
+[Run the live peer network](projects/adaptive-peer-maintenance/) to see an RL controller manage optional repair budgets. Nodes relay events over TLS, apply short maintenance leases, and report real repair outcomes. Docker and CI cover authenticated delivery, controller downtime, and recovery after replacing peer containers.
+
 ## Operations case studies
 
 | Study | Decision and constraints | Evidence |

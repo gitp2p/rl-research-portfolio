@@ -1,0 +1,96 @@
+x-runtime: &runtime
+  image: ${COMPOSE_PROJECT_NAME:-peer-maintenance-overlay}-runtime:local
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:size=16m,mode=1777
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 64
+  mem_limit: 128m
+  cpus: 1.0
+  stop_grace_period: 15s
+  restart: unless-stopped
+  networks: [overlay]
+
+x-node: &node
+  <<: *runtime
+  pull_policy: never
+  depends_on:
+    controller:
+      condition: service_healthy
+  environment:
+    PEER_RL_NODE_CONFIG: /run/peer-maintenance/node.json
+    PEER_RL_NODE_DB: /var/lib/peer-maintenance/events.sqlite3
+    PEER_RL_AGENT_DB: /var/lib/peer-maintenance/agent.sqlite3
+    SSL_CERT_FILE: /run/peer-maintenance/ca.pem
+  command: ["python", "-m", "uvicorn", "peer_maintenance.node:create_app", "--factory", "--host", "0.0.0.0", "--port", "8443", "--http", "h11", "--ws", "none", "--no-proxy-headers", "--no-access-log", "--limit-concurrency", "64", "--backlog", "128", "--h11-max-incomplete-event-size", "16384", "--timeout-keep-alive", "5", "--timeout-graceful-shutdown", "10", "--ssl-certfile", "/run/peer-maintenance/server.pem", "--ssl-keyfile", "/run/peer-maintenance/server.key"]
+  healthcheck:
+    test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('https://127.0.0.1:8443/readyz', timeout=2).close()"]
+    interval: 3s
+    timeout: 3s
+    start_period: 5s
+    retries: 8
+
+services:
+  controller:
+    <<: *runtime
+    build: .
+    environment:
+      PEER_RL_SECRETS_FILE: /run/peer-maintenance/controller.json
+      PEER_RL_MODE: ${PEER_RL_MODE:-baseline}
+      SSL_CERT_FILE: /run/peer-maintenance/ca.pem
+    command: ["python", "-m", "uvicorn", "peer_maintenance.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8095", "--http", "h11", "--ws", "none", "--no-proxy-headers", "--no-access-log", "--limit-concurrency", "64", "--backlog", "128", "--h11-max-incomplete-event-size", "16384", "--timeout-keep-alive", "5", "--timeout-graceful-shutdown", "10", "--ssl-certfile", "/run/peer-maintenance/server.pem", "--ssl-keyfile", "/run/peer-maintenance/server.key"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('https://127.0.0.1:8095/readyz', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      start_period: 5s
+      retries: 8
+    ports: ["127.0.0.1:${PEER_RL_OVERLAY_CONTROLLER_PORT:-18095}:8095"]
+    volumes:
+      - overlay-controller-data:/var/lib/peer-maintenance
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/ca.pem:/run/peer-maintenance/ca.pem:ro
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/controller.json:/run/peer-maintenance/controller.json:ro
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/controller.pem:/run/peer-maintenance/server.pem:ro
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/controller.key:/run/peer-maintenance/server.key:ro
+
+  node-a:
+    <<: *node
+    ports: ["127.0.0.1:${PEER_RL_NODE_A_PORT:-18096}:8443"]
+    volumes:
+      - overlay-a-data:/var/lib/peer-maintenance
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/ca.pem:/run/peer-maintenance/ca.pem:ro
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/node-a.json:/run/peer-maintenance/node.json:ro
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/node-a.pem:/run/peer-maintenance/server.pem:ro
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/node-a.key:/run/peer-maintenance/server.key:ro
+
+  node-b:
+    <<: *node
+    ports: ["127.0.0.1:${PEER_RL_NODE_B_PORT:-18097}:8443"]
+    volumes:
+      - overlay-b-data:/var/lib/peer-maintenance
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/ca.pem:/run/peer-maintenance/ca.pem:ro
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/node-b.json:/run/peer-maintenance/node.json:ro
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/node-b.pem:/run/peer-maintenance/server.pem:ro
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/node-b.key:/run/peer-maintenance/server.key:ro
+
+  node-c:
+    <<: *node
+    ports: ["127.0.0.1:${PEER_RL_NODE_C_PORT:-18098}:8443"]
+    volumes:
+      - overlay-c-data:/var/lib/peer-maintenance
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/ca.pem:/run/peer-maintenance/ca.pem:ro
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/node-c.json:/run/peer-maintenance/node.json:ro
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/node-c.pem:/run/peer-maintenance/server.pem:ro
+      - ${PEER_RL_OVERLAY_CONFIG:?Set PEER_RL_OVERLAY_CONFIG to the provisioned directory}/node-c.key:/run/peer-maintenance/server.key:ro
+
+networks:
+  overlay:
+    driver: bridge
+
+volumes:
+  overlay-controller-data:
+  overlay-a-data:
+  overlay-b-data:
+  overlay-c-data:
